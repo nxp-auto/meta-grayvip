@@ -11,14 +11,18 @@ APTGET_EXTRA_PACKAGES:append = " \
     openssh-server \
     pciutils \
     devmem2 \
+    fake-hwclock \
 "
 
 APTGET_EXTRA_PACKAGES:append = "${@bb.utils.contains('DISTRO_FEATURES', 'docker', ' docker.io', '', d)}"
+
+APTGET_EXTRA_PACKAGES:append = "${@bb.utils.contains('DISTRO_FEATURES', 'nxp-sdk-cockpit', ' nodejs npm', '', d)}"
 
 # Add packages to image
 IMAGE_INSTALL:append = " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'nxp-carv', ' carv carv-apps ', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'nxp-motionwise', ' motionwise-communication-examples', '', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'nxp-sdk-cockpit', ' sdk-cockpit ', '', d)} \
     ${@oe.utils.conditional('UBUNTU_TARGET_BASEVERSION', '22.04', '', \
         bb.utils.contains('DISTRO_FEATURES', 'nxp-eiqa-demos', ' packagegroup-eiqa-base ', '', d) + \
         bb.utils.contains('DISTRO_FEATURES', 'nxp-ara2', ' packagegroup-ara2 ', '', d), \
@@ -29,6 +33,9 @@ IMAGE_INSTALL:append:fsl-grayvip-ai = " \
     systemd-conf \
     nxp-ufs-unify \
 "
+
+# Extra disk space required by SDK Cockpit when "nxp-sdk-cockpit" is enabled.
+IMAGE_ROOTFS_EXTRA_SPACE:append = "${@bb.utils.contains('DISTRO_FEATURES', 'nxp-sdk-cockpit', ' + 1048576', '', d)}"
 
 # The Ubuntu openssh-server post-install would normally create the host keys,
 # but that step runs inside the aptget pseudo-chroot and is skipped, so the

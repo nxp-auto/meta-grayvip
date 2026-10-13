@@ -10,6 +10,7 @@ IMAGE_INSTALL:append = " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'nxp-carv', ' carv carv-apps ', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'nxp-motionwise', ' motionwise-communication-examples', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'nxp-cloud-gw', ' cloud-gw ', '', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'nxp-sdk-cockpit', ' sdk-cockpit nodejs nodejs-npm ', '', d)} \
 "
 
 IMAGE_INSTALL:append:fsl-grayvip-ai = " \
@@ -22,3 +23,6 @@ IMAGE_INSTALL:append:fsl-grayvip-ichor = " \
 
 # Extra disk space required by Greengrass v2 when "nxp-cloud-gw" is enabled.
 IMAGE_ROOTFS_EXTRA_SPACE:append = "${@bb.utils.contains('DISTRO_FEATURES', 'nxp-cloud-gw', ' + 262144', '', d)}"
+
+# Extra disk space required by SDK Cockpit when "nxp-sdk-cockpit" is enabled.
+IMAGE_ROOTFS_EXTRA_SPACE:append = "${@bb.utils.contains('DISTRO_FEATURES', 'nxp-sdk-cockpit', ' + 1048576', '', d)}"

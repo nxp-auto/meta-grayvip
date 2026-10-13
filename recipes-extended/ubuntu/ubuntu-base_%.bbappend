@@ -14,6 +14,9 @@ APTGET_YOCTO_TRANSLATION += " \
     nvme-cli:nvme-cli \
     pciutils:pciutils \
     devmem2:devmem2 \
+    nodejs:nodejs \
+    npm:npm \
+    fake-hwclock:fake-hwclock \
 "
 
 APTGET_RPROVIDES += " \
