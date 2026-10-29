@@ -37,8 +37,8 @@ python () {
     d.setVar('MOTIONWISE_COMMUNICATION_EK', f'{basename}')
 }
 
-MOTIONWISE_COMMUNICATION_EK ?= "ZAEK_V${PV}"
-S = "${WORKDIR}/${MOTIONWISE_COMMUNICATION_EK}/product_package/ZettaAuto/MPU"
+MOTIONWISE_COMMUNICATION_EK ?= "MWComEK_V${PV}"
+S = "${WORKDIR}/${MOTIONWISE_COMMUNICATION_EK}/product_package/dds_dynamic/MPU"
 
 # Overwrite the PACKAGES variable to exclude ${PN}-dev and ${PN}-staticdev; place the prebuilt
 # .so and .a libraries in the default package.
@@ -66,9 +66,10 @@ do_install() {
 
     install -d ${D}${includedir}
     cp -r ${S}/linux-prebuilt/${HOST_ARCH}/include/* ${D}${includedir}/
+    rm -r ${D}${includedir}/openssl
 
     install -d ${D}${bindir}
-    install -m 0755 ${S}/linux-prebuilt/${HOST_ARCH}/bin/* ${D}${bindir}/
+    install -m 0755 ${S}/linux-prebuilt/${HOST_ARCH}/bin/ddsperf ${D}${bindir}/
 
     install -d ${D}${EXAMPLES_DIR}
     install -m 0755 ${S}/examples/bin/linux/${HOST_ARCH}/* ${D}${EXAMPLES_DIR}/

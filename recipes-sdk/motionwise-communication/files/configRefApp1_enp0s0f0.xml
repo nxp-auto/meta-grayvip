@@ -3,7 +3,7 @@
     <Domain Id="any">
         <General>
             <Interfaces>
-                <PubSubMessageExchange type="zenoh_pico" library="psmx_zenoh_pico" config="RX_METADATA_REQUIRED=false;MODE=peer;LISTEN=udp/224.0.0.224:7447#iface=enp0s0f0" />
+                <PubSubMessageExchange type="zenoh_pico" library="psmx_zenoh_pico" config="RX_METADATA_REQUIRED=false;MODE=peer;LISTEN=udp/224.0.0.224:7447#iface=enp0s0f0;KE_INSTANCE_ID_OVERRIDE=_" />
             </Interfaces>
         </General>
     </Domain>
