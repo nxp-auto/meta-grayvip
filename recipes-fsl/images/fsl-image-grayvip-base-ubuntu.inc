@@ -13,6 +13,8 @@ APTGET_EXTRA_PACKAGES:append = " \
     devmem2 \
 "
 
+APTGET_EXTRA_PACKAGES:append = "${@bb.utils.contains('DISTRO_FEATURES', 'docker', ' docker.io', '', d)}"
+
 # Add packages to image
 IMAGE_INSTALL:append = " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'nxp-carv', ' carv carv-apps ', '', d)} \
